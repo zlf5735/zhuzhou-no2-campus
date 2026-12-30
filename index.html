@@ -8312,7 +8312,7 @@ float seams(vec2 uv){vec2 w=fwidth(uv)+.0001;vec2 g=1.-smoothstep(vec2(.0),w*.78
    float glint=pow(max(0.,f),5.);
    float mist=pat(posW.xy*vec2(45.,8.)+vec2(posW.z*53.,-clockSec*9.));
    float silhouette=abs(dot(normalize(cameraPosition-posW),norW));
-   if(mist<.10+.12*(1.-silhouette))discard;
+   mist*=.72+.28*silhouette;
    diffuseColor.rgb=vec3(.42,.624,.675)+vec3(.115,.13,.13)*f+glint*.45+.12*r+.49*(mist-.38);
  }
  if(kind==5.){
